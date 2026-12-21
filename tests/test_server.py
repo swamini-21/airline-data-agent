@@ -32,7 +32,7 @@ def test_tools_are_registered():
     async def go():
         async with Client(server.mcp) as c:
             return {t.name for t in await c.list_tools()}
-    assert asyncio.run(go()) == {"list_tables", "describe_table", "explain_metric", "run_sql"}
+    assert asyncio.run(go()) == {"list_tables", "describe_table", "explain_metric", "my_access", "run_sql"}
 
 
 def test_run_sql_ok_adds_limit(fake_db):
@@ -70,3 +70,14 @@ def test_truncated_only_when_guard_capped(monkeypatch):
     monkeypatch.setattr(db, "_execute", lambda q: (["x"], [[i] for i in range(200)]))
     no_limit = call("run_sql", query="SELECT * FROM airline_analytics.gold_serving.dim_carrier")
     assert no_limit["truncated"] is True
+
+
+def test_my_access_partner(monkeypatch):
+    monkeypatch.setattr(db, "_execute", lambda q: (["role", "carrier_code"], [["partner", "WN"]]))
+    out = call("my_access")
+    assert out["carrier_code"] == "WN" and "masked" in out["scope"]
+
+
+def test_my_access_deny_by_default(monkeypatch):
+    monkeypatch.setattr(db, "_execute", lambda q: (["role", "carrier_code"], []))
+    assert "deny" in call("my_access")["scope"]

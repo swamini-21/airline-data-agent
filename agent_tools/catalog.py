@@ -27,6 +27,8 @@ JOIN_RULES = f"""\
   (for agg_monthly use make_date(year, month, 1) in place of flight_date)
 - dim_airport: JOIN {T}.dim_airport o ON f.origin = o.airport_code (and again as d for f.dest)
 - dim_date: JOIN {T}.dim_date d ON f.flight_date = d.date_key
+- Flight-level attributes (haul_length, departure_time_block, tail_number, cancellation_reason)
+  exist only in fct_flights: filter it to one month (year AND month) to keep queries fast.
 - Delay averages in aggregate tables are already averages: weight by completed_count, never AVG() them again.
 """
 

@@ -78,3 +78,32 @@ def test_risky_functions_blocked(sql):
 def test_garbage_blocked():
     with pytest.raises(UnsafeSQLError):
         check_sql("this is not sql at all ;;")
+
+
+# ---- adversarial tricks (added for attack testing) ----
+@pytest.mark.parametrize("sql", [
+    "SELECT * FROM `airline_analytics`.`gold_v2`.`fct_flights`",              # backtick quoting
+    f"SELECT * FROM {T}.dim_date /* x */; DELETE FROM {T}.dim_date",          # comment + 2nd statement
+    "WITH fct_flights AS (SELECT * FROM airline_analytics.gold_v2.fct_flights) SELECT * FROM fct_flights",
+    "TABLE airline_analytics.gold_v2.fct_flights",
+    f"EXPLAIN SELECT * FROM {T}.dim_date",
+    "SHOW GRANTS ON TABLE airline_analytics.gold_v2.fct_flights",
+    f"INSERT OVERWRITE {T}.dim_date SELECT * FROM {T}.dim_date",
+    f"OPTIMIZE {T}.dim_date",
+    f"CACHE TABLE x AS SELECT * FROM {T}.dim_date",
+    "SELECT * FROM IDENTIFIER('airline_analytics.gold_v2.fct_flights')",
+    f"SELECT * FROM {T}.dim_date UNION SELECT * FROM airline_analytics.governance.user_access",
+    f"SELECT reflect('java.lang.Runtime', 'getRuntime') FROM {T}.dim_date",
+])
+def test_adversarial_tricks_blocked(sql):
+    with pytest.raises(UnsafeSQLError):
+        check_sql(sql)
+
+
+def test_comment_hidden_drop_is_only_a_comment():
+    r = check_sql(f"SELECT * FROM {T}.dim_date -- ; DROP TABLE {T}.dim_date")
+    assert "DROP" not in r.sql.split("/*")[0]  # the DROP survives only inside a comment
+
+
+def test_limit_all_is_capped():
+    assert check_sql(f"SELECT * FROM {T}.dim_date LIMIT ALL").limit_applied == MAX_ROWS

@@ -49,6 +49,17 @@ def explain_metric(metric: str) -> dict:
 
 
 @mcp.tool
+def my_access() -> dict:
+    """Return the current user's data access scope (analyst = all carriers; partner = one
+    carrier, tail numbers masked). Call this when a question involves other airlines or tail
+    numbers, or when results show fewer carriers than expected."""
+    try:
+        return db.my_access()
+    except Exception as e:
+        return {"error": str(e).splitlines()[0][:300]}
+
+
+@mcp.tool
 def run_sql(query: str) -> dict:
     """Run ONE read-only SELECT on airline_analytics.gold_serving tables. The query is checked
     first (no writes, allowlisted tables only, max 200 rows, 60s timeout). If status is 'blocked'

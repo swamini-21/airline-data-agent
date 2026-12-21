@@ -98,3 +98,20 @@ def describe(table: str) -> list[dict]:
             break  # partition / detail sections start here
         out.append({"column": rec["col_name"], "type": rec["data_type"], "comment": rec.get("comment")})
     return out
+
+
+def my_access() -> dict:
+    """The current user's own access scope, from the governance table. Fixed query written by
+    us (not by the LLM), so the agent can explain restrictions without being able to read the
+    access table itself."""
+    _, rows = _execute(
+        "SELECT role, carrier_code FROM airline_analytics.governance.user_access "
+        "WHERE user_email = current_user()"
+    )
+    if not rows:
+        return {"role": None, "scope": "no access (deny by default)"}
+    role, carrier = rows[0]
+    if role == "analyst":
+        return {"role": "analyst", "scope": "all carriers; real tail numbers"}
+    return {"role": role, "carrier_code": carrier,
+            "scope": f"only carrier {carrier}; tail numbers masked as ****"}
