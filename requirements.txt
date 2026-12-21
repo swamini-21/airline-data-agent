@@ -1,4 +1,5 @@
-databricks-sql-connector
+databricks-sql-connector==4.11.0
 python-dotenv
 sqlglot==30.41.0
+fastmcp==4.2.10
 pytest
