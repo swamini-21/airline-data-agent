@@ -69,7 +69,8 @@ def run_checked_sql(query: str) -> dict:
         "columns": columns,
         "rows": rows,
         "row_count": len(rows),
-        "truncated": len(rows) >= guarded.limit_applied,
+        # True only when OUR cap may have cut rows off (not when the query asked for LIMIT 5)
+        "truncated": guarded.capped and len(rows) >= guarded.limit_applied,
         "ms": ms,
     }
 

@@ -40,6 +40,7 @@ class GuardResult:
     sql: str            # the rewritten, safe SQL to execute
     tables: list[str]   # fully qualified tables the query reads
     limit_applied: int  # the LIMIT that will run
+    capped: bool = False  # True if the guard added or lowered the LIMIT
 
 
 def _function_name(node: exp.Expression) -> str:
@@ -101,4 +102,5 @@ def check_sql(sql: str, max_rows: int = MAX_ROWS) -> GuardResult:
     limit = max_rows if current is None else min(current, max_rows)
     tree = tree.limit(limit, copy=False)
 
-    return GuardResult(sql=tree.sql(dialect="databricks"), tables=sorted(set(tables)), limit_applied=limit)
+    return GuardResult(sql=tree.sql(dialect="databricks"), tables=sorted(set(tables)),
+                       limit_applied=limit, capped=current is None or current > max_rows)

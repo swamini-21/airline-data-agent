@@ -61,3 +61,12 @@ def test_describe_table_rejects_other_schemas(fake_db):
 def test_explain_metric():
     assert "completed" in call("explain_metric", metric="on_time_arr_pct")["caveat"]
     assert "error" in call("explain_metric", metric="profit")
+
+
+def test_truncated_only_when_guard_capped(monkeypatch):
+    monkeypatch.setattr(db, "_execute", lambda q: (["x"], [[i] for i in range(5)]))
+    asked_for_5 = call("run_sql", query="SELECT * FROM airline_analytics.gold_serving.dim_carrier LIMIT 5")
+    assert asked_for_5["truncated"] is False
+    monkeypatch.setattr(db, "_execute", lambda q: (["x"], [[i] for i in range(200)]))
+    no_limit = call("run_sql", query="SELECT * FROM airline_analytics.gold_serving.dim_carrier")
+    assert no_limit["truncated"] is True
