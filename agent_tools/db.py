@@ -1,4 +1,5 @@
 """Databricks access. Every query goes: guard -> execute (with timeout) -> audit log."""
+import atexit
 import json
 import os
 import time
@@ -29,6 +30,16 @@ def _connection():
             session_configuration={"STATEMENT_TIMEOUT": str(STATEMENT_TIMEOUT_S)},
         )
     return _conn
+
+
+@atexit.register
+def _close():
+    """Close the Databricks session cleanly when Python exits."""
+    if _conn is not None:
+        try:
+            _conn.close()
+        except Exception:
+            pass
 
 
 def _audit(entry: dict) -> None:

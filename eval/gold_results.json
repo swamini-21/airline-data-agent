@@ -1,0 +1,719 @@
+{
+ "A001": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    7422037
+   ]
+  ],
+  "sql": "SELECT SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2019 LIMIT 50"
+ },
+ "A002": {
+  "columns": [
+   "cancellation_rate"
+  ],
+  "rows": [
+   [
+    0.02694050117957387
+   ]
+  ],
+  "sql": "SELECT SUM(cancelled_count) / SUM(flight_count) AS cancellation_rate FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2022 LIMIT 50"
+ },
+ "A003": {
+  "columns": [
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    0.7918284879200982
+   ]
+  ],
+  "sql": "SELECT 1 - SUM(arr_del15_count) / SUM(completed_count) AS on_time_arr_pct FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2024 LIMIT 50"
+ },
+ "A004": {
+  "columns": [
+   "month",
+   "cancelled"
+  ],
+  "rows": [
+   [
+    7,
+    14606
+   ]
+  ],
+  "sql": "SELECT month, SUM(cancelled_count) AS cancelled FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2023 GROUP BY month ORDER BY cancelled DESC LIMIT 1"
+ },
+ "A005": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    1391885
+   ]
+  ],
+  "sql": "SELECT SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2025 AND carrier_code = 'WN' LIMIT 50"
+ },
+ "A006": {
+  "columns": [
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    0.8363121331317431
+   ]
+  ],
+  "sql": "SELECT 1 - SUM(arr_del15_count) / SUM(completed_count) AS on_time_arr_pct FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2023 AND carrier_code = 'DL' LIMIT 50"
+ },
+ "A007": {
+  "columns": [
+   "year",
+   "cancellation_rate"
+  ],
+  "rows": [
+   [
+    2020,
+    0.05994299918478852
+   ]
+  ],
+  "sql": "SELECT year, SUM(cancelled_count) / SUM(flight_count) AS cancellation_rate FROM airline_analytics.gold_serving.agg_monthly_carrier_performance GROUP BY year ORDER BY cancellation_rate DESC LIMIT 1"
+ },
+ "A008": {
+  "columns": [
+   "diverted"
+  ],
+  "rows": [
+   [
+    14117
+   ]
+  ],
+  "sql": "SELECT SUM(diverted_count) AS diverted FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2021 LIMIT 50"
+ },
+ "A009": {
+  "columns": [
+   "avg_arr_delay_min"
+  ],
+  "rows": [
+   [
+    5.414849168270909
+   ]
+  ],
+  "sql": "SELECT SUM(avg_arr_delay_min * completed_count) / SUM(completed_count) AS avg_arr_delay_min FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2019 LIMIT 50"
+ },
+ "A010": {
+  "columns": [
+   "carriers"
+  ],
+  "rows": [
+   [
+    14
+   ]
+  ],
+  "sql": "SELECT COUNT(DISTINCT carrier_code) AS carriers FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2015 LIMIT 50"
+ },
+ "A011": {
+  "columns": [
+   "carrier_code",
+   "flights"
+  ],
+  "rows": [
+   [
+    "WN",
+    1124487
+   ]
+  ],
+  "sql": "SELECT carrier_code, SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2010 GROUP BY carrier_code ORDER BY flights DESC LIMIT 1"
+ },
+ "A012": {
+  "columns": [
+   "weather_share"
+  ],
+  "rows": [
+   [
+    0.05969353236415358
+   ]
+  ],
+  "sql": "SELECT SUM(weather_delay_min) / SUM(carrier_delay_min + weather_delay_min + nas_delay_min + security_delay_min + late_aircraft_delay_min) AS weather_share FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2024 LIMIT 50"
+ },
+ "A013": {
+  "columns": [
+   "carrier",
+   "weather",
+   "nas",
+   "security",
+   "late_aircraft"
+  ],
+  "rows": [
+   [
+    34862074,
+    5009341,
+    17310028,
+    206677,
+    38310004
+   ]
+  ],
+  "sql": "SELECT SUM(carrier_delay_min) AS carrier, SUM(weather_delay_min) AS weather, SUM(nas_delay_min) AS nas, SUM(security_delay_min) AS security, SUM(late_aircraft_delay_min) AS late_aircraft FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2023 LIMIT 50"
+ },
+ "A014": {
+  "columns": [
+   "avg_taxi_out_min"
+  ],
+  "rows": [
+   [
+    18.64565054572381
+   ]
+  ],
+  "sql": "SELECT SUM(avg_taxi_out_min * completed_count) / SUM(completed_count) AS avg_taxi_out_min FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2025 LIMIT 50"
+ },
+ "A015": {
+  "columns": [
+   "late_departures"
+  ],
+  "rows": [
+   [
+    182055
+   ]
+  ],
+  "sql": "SELECT SUM(dep_del15_count) AS late_departures FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2024 AND month = 7 LIMIT 50"
+ },
+ "A016": {
+  "columns": [
+   "on_time_dep_pct"
+  ],
+  "rows": [
+   [
+    0.7301700633644063
+   ]
+  ],
+  "sql": "SELECT 1 - SUM(dep_del15_count) / SUM(completed_count) AS on_time_dep_pct FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2022 AND month = 12 LIMIT 50"
+ },
+ "A017": {
+  "columns": [
+   "f2019",
+   "f2020",
+   "pct_drop"
+  ],
+  "rows": [
+   [
+    7422037,
+    4688354,
+    0.36831977528541016
+   ]
+  ],
+  "sql": "SELECT SUM(CASE WHEN year = 2019 THEN flight_count END) AS f2019, SUM(CASE WHEN year = 2020 THEN flight_count END) AS f2020, 1 - SUM(CASE WHEN year = 2020 THEN flight_count END) / SUM(CASE WHEN year = 2019 THEN flight_count END) AS pct_drop FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year IN (2019, 2020) LIMIT 50"
+ },
+ "A018": {
+  "columns": [
+   "month",
+   "cancellation_rate"
+  ],
+  "rows": [
+   [
+    1,
+    0.011407006879110095
+   ],
+   [
+    2,
+    0.00894181810583212
+   ],
+   [
+    3,
+    0.169981596010052
+   ],
+   [
+    4,
+    0.41507808361679993
+   ],
+   [
+    5,
+    0.06429627332975302
+   ],
+   [
+    6,
+    0.0036338118820731947
+   ],
+   [
+    7,
+    0.0079713676860647
+   ],
+   [
+    8,
+    0.010408398922262188
+   ],
+   [
+    9,
+    0.005582238276526456
+   ],
+   [
+    10,
+    0.005282500156202962
+   ],
+   [
+    11,
+    0.00557405033935565
+   ],
+   [
+    12,
+    0.010367382330210551
+   ]
+  ],
+  "sql": "SELECT month, SUM(cancelled_count) / SUM(flight_count) AS cancellation_rate FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2020 GROUP BY month ORDER BY month LIMIT 50"
+ },
+ "A019": {
+  "columns": [
+   "carrier_name",
+   "flights",
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    "Delta Air Lines",
+    1026332,
+    0.8020578273791592
+   ]
+  ],
+  "sql": "SELECT c.carrier_name, SUM(m.flight_count) AS flights, 1 - SUM(m.arr_del15_count) / SUM(m.completed_count) AS on_time_arr_pct FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.year = 2025 GROUP BY c.carrier_name HAVING SUM(m.flight_count) >= 100000 ORDER BY on_time_arr_pct DESC LIMIT 1"
+ },
+ "A020": {
+  "columns": [
+   "carrier_name",
+   "cancellation_rate"
+  ],
+  "rows": [
+   [
+    "Frontier Airlines",
+    0.023175665311757035
+   ],
+   [
+    "Endeavor Air",
+    0.023029176287145042
+   ],
+   [
+    "Alaska Airlines",
+    0.019571310598448452
+   ],
+   [
+    "Spirit Airlines",
+    0.01914187121557393
+   ],
+   [
+    "Republic Airways",
+    0.018496342859038364
+   ],
+   [
+    "Allegiant Air",
+    0.01721696101015272
+   ],
+   [
+    "PSA Airlines",
+    0.01645384719986314
+   ],
+   [
+    "United Airlines",
+    0.016408683794222112
+   ],
+   [
+    "JetBlue Airways",
+    0.01554423552326017
+   ],
+   [
+    "American Airlines",
+    0.015495181376523155
+   ],
+   [
+    "Envoy Air",
+    0.014234430533478594
+   ],
+   [
+    "SkyWest Airlines",
+    0.0114508942360117
+   ],
+   [
+    "Hawaiian Airlines",
+    0.01046733732331593
+   ],
+   [
+    "Delta Air Lines",
+    0.009063848256098551
+   ],
+   [
+    "Southwest Airlines",
+    0.008293534185466024
+   ]
+  ],
+  "sql": "SELECT c.carrier_name, SUM(m.cancelled_count) / SUM(m.flight_count) AS cancellation_rate FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.year = 2024 GROUP BY c.carrier_name ORDER BY cancellation_rate DESC LIMIT 50"
+ },
+ "A021": {
+  "columns": [
+   "carrier_name",
+   "avg_arr_delay_min"
+  ],
+  "rows": [
+   [
+    "JetBlue Airways",
+    18.470391728719928
+   ]
+  ],
+  "sql": "SELECT c.carrier_name, SUM(m.avg_arr_delay_min * m.completed_count) / SUM(m.completed_count) AS avg_arr_delay_min FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.year = 2023 GROUP BY c.carrier_name ORDER BY avg_arr_delay_min DESC LIMIT 1"
+ },
+ "A022": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    289304
+   ]
+  ],
+  "sql": "SELECT SUM(m.flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.year = 2019 AND c.carrier_name LIKE '%PSA%' LIMIT 50"
+ },
+ "A023": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    197607
+   ]
+  ],
+  "sql": "SELECT SUM(m.flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.year = 2008 AND c.carrier_name LIKE '%Comair%' LIMIT 50"
+ },
+ "A024": {
+  "columns": [
+   "origin",
+   "city_name",
+   "departures"
+  ],
+  "rows": [
+   [
+    "ATL",
+    "Atlanta, Ga",
+    341910
+   ]
+  ],
+  "sql": "SELECT d.origin, a.city_name, SUM(d.flight_count) AS departures FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_airport AS a ON d.origin = a.airport_code WHERE d.flight_date BETWEEN '2024-01-01' AND '2024-12-31' GROUP BY d.origin, a.city_name ORDER BY departures DESC LIMIT 1"
+ },
+ "A025": {
+  "columns": [
+   "on_time_dep_pct"
+  ],
+  "rows": [
+   [
+    0.7480665880193997
+   ]
+  ],
+  "sql": "SELECT 1 - SUM(dep_del15_count) / SUM(completed_count) AS on_time_dep_pct FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance WHERE origin = 'ORD' AND flight_date BETWEEN '2025-01-01' AND '2025-12-31' LIMIT 50"
+ },
+ "A026": {
+  "columns": [
+   "route",
+   "flights"
+  ],
+  "rows": [
+   [
+    "LGA-ORD",
+    11545
+   ],
+   [
+    "ORD-LGA",
+    11542
+   ],
+   [
+    "SFO-LAX",
+    10846
+   ],
+   [
+    "LAX-SFO",
+    10840
+   ],
+   [
+    "OGG-HNL",
+    10708
+   ]
+  ],
+  "sql": "SELECT route, SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance WHERE flight_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY route ORDER BY flights DESC LIMIT 5"
+ },
+ "A027": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    718825
+   ]
+  ],
+  "sql": "SELECT SUM(d.flight_count) AS flights FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_airport AS a ON d.origin = a.airport_code WHERE a.state_code = 'TX' AND d.flight_date BETWEEN '2023-01-01' AND '2023-12-31' LIMIT 50"
+ },
+ "A028": {
+  "columns": [
+   "is_us_federal_holiday",
+   "cancellation_rate"
+  ],
+  "rows": [
+   [
+    true,
+    0.019384950883892582
+   ],
+   [
+    false,
+    0.013435270719556138
+   ]
+  ],
+  "sql": "SELECT dt.is_us_federal_holiday, SUM(d.cancelled_count) / SUM(d.flight_count) AS cancellation_rate FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_date AS dt ON d.flight_date = dt.date_key WHERE dt.year = 2024 GROUP BY dt.is_us_federal_holiday LIMIT 50"
+ },
+ "A029": {
+  "columns": [
+   "day_name",
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    "Tuesday",
+    0.8161135366025071
+   ]
+  ],
+  "sql": "SELECT dt.day_name, 1 - SUM(d.arr_del15_count) / SUM(d.completed_count) AS on_time_arr_pct FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_date AS dt ON d.flight_date = dt.date_key WHERE dt.year = 2025 GROUP BY dt.day_name ORDER BY on_time_arr_pct DESC LIMIT 1"
+ },
+ "A030": {
+  "columns": [
+   "flights"
+  ],
+  "rows": [
+   [
+    11001
+   ]
+  ],
+  "sql": "SELECT SUM(d.flight_count) AS flights FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_date AS dt ON d.flight_date = dt.date_key WHERE dt.year = 2025 AND dt.holiday_name LIKE '%Thanksgiving%' LIMIT 50"
+ },
+ "A031": {
+  "columns": [
+   "on_time_arr_pct",
+   "flights"
+  ],
+  "rows": [
+   [
+    0.8286844507556548,
+    9915
+   ]
+  ],
+  "sql": "SELECT 1 - SUM(arr_del15_count) / SUM(completed_count) AS on_time_arr_pct, SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance WHERE origin = 'JFK' AND dest = 'LAX' AND flight_date BETWEEN '2024-01-01' AND '2024-12-31' LIMIT 50"
+ },
+ "A032": {
+  "columns": [
+   "carrier_name",
+   "flights"
+  ],
+  "rows": [
+   [
+    "Delta Air Lines",
+    237184
+   ]
+  ],
+  "sql": "SELECT c.carrier_name, SUM(d.flight_count) AS flights FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance AS d JOIN airline_analytics.gold_serving.dim_carrier AS c ON d.carrier_code = c.carrier_code AND d.flight_date BETWEEN c.effective_start AND c.effective_end WHERE d.origin = 'ATL' AND d.flight_date BETWEEN '2025-01-01' AND '2025-12-31' GROUP BY c.carrier_name ORDER BY flights DESC LIMIT 1"
+ },
+ "A033": {
+  "columns": [
+   "avg_distance_mi"
+  ],
+  "rows": [
+   [
+    833.9078038739884
+   ]
+  ],
+  "sql": "SELECT SUM(total_distance_mi) / SUM(flight_count) AS avg_distance_mi FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2024 LIMIT 50"
+ },
+ "A034": {
+  "columns": [
+   "routes"
+  ],
+  "rows": [
+   [
+    6938
+   ]
+  ],
+  "sql": "SELECT COUNT(DISTINCT route) AS routes FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance WHERE flight_date BETWEEN '2025-01-01' AND '2025-12-31' LIMIT 50"
+ },
+ "A035": {
+  "columns": [
+   "carrier_code",
+   "flight_number",
+   "flight_date",
+   "origin",
+   "dest",
+   "arr_delay_min"
+  ],
+  "rows": [
+   [
+    "AA",
+    "2420",
+    "2025-01-28",
+    "IAH",
+    "DFW",
+    3282
+   ]
+  ],
+  "sql": "SELECT carrier_code, flight_number, flight_date, origin, dest, arr_delay_min FROM airline_analytics.gold_serving.fct_flights WHERE year = 2025 AND month = 1 ORDER BY arr_delay_min DESC LIMIT 1"
+ },
+ "A036": {
+  "columns": [
+   "weather_cancellations"
+  ],
+  "rows": [
+   [
+    5102
+   ]
+  ],
+  "sql": "SELECT COUNT(*) AS weather_cancellations FROM airline_analytics.gold_serving.fct_flights WHERE year = 2025 AND month = 3 AND is_cancelled AND cancellation_reason = 'Weather' LIMIT 50"
+ },
+ "A037": {
+  "columns": [
+   "long_haul_share"
+  ],
+  "rows": [
+   [
+    "0.14104"
+   ]
+  ],
+  "sql": "SELECT AVG(CASE WHEN haul_length LIKE 'Long%' THEN 1.0 ELSE 0.0 END) AS long_haul_share FROM airline_analytics.gold_serving.fct_flights WHERE year = 2025 AND month = 6 LIMIT 50"
+ },
+ "A038": {
+  "columns": [
+   "departure_time_block",
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    "Evening",
+    "0.66145"
+   ]
+  ],
+  "sql": "SELECT departure_time_block, 1 - AVG(CASE WHEN arr_del15 THEN 1.0 ELSE 0.0 END) AS on_time_arr_pct FROM airline_analytics.gold_serving.fct_flights WHERE year = 2025 AND month = 8 AND NOT is_cancelled AND NOT is_diverted GROUP BY departure_time_block ORDER BY on_time_arr_pct ASC LIMIT 1"
+ },
+ "A039": {
+  "columns": [
+   "unreliable_air_time"
+  ],
+  "rows": [
+   [
+    3505
+   ]
+  ],
+  "sql": "SELECT COUNT(*) AS unreliable_air_time FROM airline_analytics.gold_serving.fct_flights WHERE year = 2005 AND month = 1 AND air_time_unreliable LIMIT 50"
+ },
+ "A040": {
+  "columns": [
+   "median_arr_delay_min"
+  ],
+  "rows": [
+   [
+    -4
+   ]
+  ],
+  "sql": "SELECT PERCENTILE_APPROX(arr_delay_min, 0.5) AS median_arr_delay_min FROM airline_analytics.gold_serving.fct_flights WHERE year = 2025 AND month = 5 AND NOT is_cancelled AND NOT is_diverted LIMIT 50"
+ },
+ "A041": {
+  "columns": [
+   "year",
+   "flights"
+  ],
+  "rows": [
+   [
+    2017,
+    5674618
+   ],
+   [
+    2018,
+    7206194
+   ]
+  ],
+  "sql": "SELECT year, SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year IN (2017, 2018) GROUP BY year ORDER BY year LIMIT 50"
+ },
+ "A042": {
+  "columns": [
+   "year",
+   "carrier_name",
+   "flights"
+  ],
+  "rows": [
+   [
+    2009,
+    "Comair",
+    151774
+   ],
+   [
+    2019,
+    "PSA Airlines",
+    289304
+   ]
+  ],
+  "sql": "SELECT m.year, c.carrier_name, SUM(m.flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance AS m JOIN airline_analytics.gold_serving.dim_carrier AS c ON m.carrier_code = c.carrier_code AND MAKE_DATE(m.year, m.month, 1) BETWEEN c.effective_start AND c.effective_end WHERE m.carrier_code = 'OH' AND m.year IN (2009, 2019) GROUP BY m.year, c.carrier_name ORDER BY m.year LIMIT 50"
+ },
+ "A043": {
+  "columns": [
+   "flights",
+   "last_month"
+  ],
+  "rows": [
+   [
+    5298998,
+    9
+   ]
+  ],
+  "sql": "SELECT SUM(flight_count) AS flights, MAX(month) AS last_month FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2026 LIMIT 50"
+ },
+ "A044": {
+  "columns": [
+   "weather_min_per_flight",
+   "weather_min_per_late_flight"
+  ],
+  "rows": [
+   [
+    0.8752393855625767,
+    4.273116059273114
+   ]
+  ],
+  "sql": "SELECT SUM(weather_delay_min) / SUM(flight_count) AS weather_min_per_flight, SUM(weather_delay_min) / SUM(arr_del15_count) AS weather_min_per_late_flight FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2024 LIMIT 50"
+ },
+ "A045": {
+  "columns": [
+   "carrier_code",
+   "flights",
+   "on_time_arr_pct"
+  ],
+  "rows": [
+   [
+    "DL",
+    2,
+    0.0
+   ],
+   [
+    "UA",
+    1,
+    0.0
+   ]
+  ],
+  "sql": "SELECT carrier_code, SUM(flight_count) AS flights, 1 - SUM(arr_del15_count) / SUM(completed_count) AS on_time_arr_pct FROM airline_analytics.gold_serving.agg_daily_carrier_route_performance WHERE route = 'LAS-BTR' GROUP BY carrier_code ORDER BY on_time_arr_pct DESC LIMIT 50"
+ },
+ "A046": {
+  "columns": [
+   "carrier_code",
+   "on_time_arr_pct",
+   "flights"
+  ],
+  "rows": [
+   [
+    "WN",
+    0.7860494742660169,
+    1391885
+   ],
+   [
+    "NK",
+    0.7859156550256027,
+    194515
+   ]
+  ],
+  "sql": "SELECT carrier_code, 1 - SUM(arr_del15_count) / SUM(completed_count) AS on_time_arr_pct, SUM(flight_count) AS flights FROM airline_analytics.gold_serving.agg_monthly_carrier_performance WHERE year = 2025 AND carrier_code IN ('NK', 'WN') GROUP BY carrier_code LIMIT 50"
+ }
+}
