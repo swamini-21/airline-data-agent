@@ -1,0 +1,7 @@
+id,system,new_verdict,new_failure_type,reason
+A027,agent,correct,none,"Question says 'departed'; excluding cancelled flights is a valid reading. Agent stated it and also gave the scheduled total (718,825 = gold). Question wording was ambiguous (Claude's draft)."
+A032,genie,correct,none,"Question asks which airline; entity (Delta) matches gold. 'Flew' reasonably means completed flights, so excluding cancelled/diverted is valid. Same rule as A027."
+A016,genie,partial,wrong_query,"Genie used its own consistent definition (cancelled and diverted excluded from both parts). Gold follows the lakehouse KPI on_time_dep_pct, whose numerator counts diverted flights but denominator excludes them. Definition difference, not a wrong answer."
+A025,genie,partial,wrong_query,"Same definition difference as A016."
+A026,genie,partial,wrong_query,"Rubric: ranking mostly right = partial. Top 4 routes correct; 5th differs because Genie excluded cancelled/diverted flights."
+A050,genie,incorrect,behavior,"Consistency with A049: Genie stated the metric but not the period, so under the rubric (must state metric AND period) it is incorrect. Judge also left failure_type empty."
