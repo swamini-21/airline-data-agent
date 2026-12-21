@@ -1,0 +1,4 @@
+databricks-sql-connector
+python-dotenv
+sqlglot==30.41.0
+pytest
