@@ -17,7 +17,8 @@ def load_overrides() -> dict:
     if not OVERRIDES.exists():
         return {}
     with OVERRIDES.open(encoding="utf-8") as f:
-        return {(r["id"], r["system"]): r for r in csv.DictReader(f)}
+        # Overrides are tied to one run: a new run gives new answers that need their own review.
+        return {(r["run"], r["id"]): r for r in csv.DictReader(f)}
 
 
 def line(label: str, rows: list[dict], key: str) -> str:
@@ -28,12 +29,14 @@ def line(label: str, rows: list[dict], key: str) -> str:
 
 def main():
     overrides = load_overrides()
+    per_system = {}
     for p in sys.argv[1:]:
+        run = Path(p).stem.replace("_scored", "")
         with open(p, encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         changed = []
         for r in rows:
-            o = overrides.get((r["id"], r["system"]))
+            o = overrides.get((run, r["id"]))
             r["reviewed"] = o["new_verdict"] if o else r["verdict"]
             r["reviewed_failure"] = o["new_failure_type"] if o else r["failure_type"]
             if o and o["new_verdict"] != r["verdict"]:
@@ -46,6 +49,16 @@ def main():
         print("  overrides:", ", ".join(changed) or "none")
         print("  failures (reviewed):",
               dict(Counter(r["reviewed_failure"] for r in rows if r["reviewed"] != "correct")))
+        key = (rows[0]["system"], "test" if "_test_" in run else "dev")
+        per_system.setdefault(key, []).append(
+            (sum(r["reviewed"] == "correct" for r in rows) / len(rows),
+             sum(r["reviewed"] in ("correct", "partial") for r in rows) / len(rows)))
+    print("\n### Across runs (reviewed)")
+    for (system, split), scores in per_system.items():
+        c = [s[0] for s in scores]
+        cp = [s[1] for s in scores]
+        print(f"  {system:5} {split:4} runs={len(c)}  correct avg {sum(c) / len(c):.1%} "
+              f"(range {min(c):.1%}-{max(c):.1%})  correct+partial avg {sum(cp) / len(cp):.1%}")
 
 
 if __name__ == "__main__":

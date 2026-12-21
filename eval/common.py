@@ -21,7 +21,7 @@ def run_file(system: str, split: str, resume: str | None) -> Path:
     RUNS.mkdir(parents=True, exist_ok=True)
     if resume:
         return Path(resume)
-    return RUNS / f"{system}_{split}_{datetime.now():%Y%m%d_%H%M}.jsonl"
+    return RUNS / f"{system}_{split}_{datetime.now():%Y%m%d_%H%M%S}.jsonl"
 
 
 def done_ids(path: Path) -> set[str]:

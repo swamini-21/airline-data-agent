@@ -68,6 +68,7 @@ def judge(client, q: dict, rec: dict, usage: Counter) -> Verdict:
         "assistant_text": "\n".join(rec.get("text") or []) or None,
         "assistant_sql": rec.get("sql"),
         "assistant_result": {"columns": rec.get("columns"), "rows": (rec.get("rows") or [])[:30]},
+        "assistant_all_results": rec.get("all_results"),
         "assistant_error": rec.get("error"),
     }
     resp = client.messages.parse(

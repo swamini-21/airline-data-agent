@@ -1,7 +1,18 @@
-id,system,new_verdict,new_failure_type,reason
-A027,agent,correct,none,"Question says 'departed'; excluding cancelled flights is a valid reading. Agent stated it and also gave the scheduled total (718,825 = gold). Question wording was ambiguous (Claude's draft)."
-A032,genie,correct,none,"Question asks which airline; entity (Delta) matches gold. 'Flew' reasonably means completed flights, so excluding cancelled/diverted is valid. Same rule as A027."
-A016,genie,partial,wrong_query,"Genie used its own consistent definition (cancelled and diverted excluded from both parts). Gold follows the lakehouse KPI on_time_dep_pct, whose numerator counts diverted flights but denominator excludes them. Definition difference, not a wrong answer."
-A025,genie,partial,wrong_query,"Same definition difference as A016."
-A026,genie,partial,wrong_query,"Rubric: ranking mostly right = partial. Top 4 routes correct; 5th differs because Genie excluded cancelled/diverted flights."
-A050,genie,incorrect,behavior,"Consistency with A049: Genie stated the metric but not the period, so under the rubric (must state metric AND period) it is incorrect. Judge also left failure_type empty."
+run,id,system,new_verdict,new_failure_type,reason
+agent_dev_20261221_0203,A027,agent,correct,none,"Question says 'departed'; excluding cancelled flights is a valid reading. Agent stated it and also gave the scheduled total (718,825 = gold). Question wording was ambiguous (Claude's draft)."
+genie_dev_20261221_0141,A032,genie,correct,none,"Question asks which airline; entity (Delta) matches gold. 'Flew' reasonably means completed flights, so excluding cancelled/diverted is valid. Same rule as A027."
+genie_dev_20261221_0141,A016,genie,partial,wrong_query,"Genie used its own consistent definition (cancelled and diverted excluded from both parts). Gold follows the lakehouse KPI on_time_dep_pct, whose numerator counts diverted flights but denominator excludes them. Definition difference, not a wrong answer."
+genie_dev_20261221_0141,A025,genie,partial,wrong_query,Same definition difference as A016.
+genie_dev_20261221_0141,A026,genie,partial,wrong_query,Rubric: ranking mostly right = partial. Top 4 routes correct; 5th differs because Genie excluded cancelled/diverted flights.
+genie_dev_20261221_0141,A050,genie,incorrect,behavior,"Consistency with A049: Genie stated the metric but not the period, so under the rubric (must state metric AND period) it is incorrect. Judge also left failure_type empty."
+agent_dev_20261221_115447,A027,agent,correct,none,"Rule 1 (as A027/A032 in first review): 'departed' can mean non-cancelled flights; the answer states its definition and also gives the scheduled total (718,825 = gold). Judge's arithmetic objection is wrong: 707,555 completed + 1,773 diverted = 709,328."
+agent_dev_20261221_120834,A027,agent,correct,none,"Rule 1 (as A027/A032 in first review): 'departed' can mean non-cancelled flights; the answer states its definition and also gives the scheduled total (718,825 = gold). Judge's arithmetic objection is wrong: 707,555 completed + 1,773 diverted = 709,328."
+agent_dev_20261221_120129,A027,agent,correct,none,"Rule 1 (as A027/A032 in first review): 'departed' can mean non-cancelled flights; the answer states its definition and also gives the scheduled total (718,825 = gold). Judge's arithmetic objection is wrong: 707,555 completed + 1,773 diverted = 709,328. Judge only saw the last of 2 queries (scorer limitation, fixed for test runs)."
+genie_dev_20261221_115346,A025,genie,partial,wrong_query,Rule 2 (as A016/A025 first review): Genie's own consistent on-time-departure definition vs the lakehouse KPI; definition difference = partial.
+genie_dev_20261221_115346,A026,genie,partial,wrong_query,Rule 3 (as A026 first review): ranking mostly right (top 4 of 5) = partial.
+genie_dev_20261221_115346,A050,genie,incorrect,behavior,Rule 4 (as A050 first review): metric stated but period not stated = incorrect under the rubric.
+genie_dev_20261221_120703,A025,genie,partial,wrong_query,Rule 2 (as A016/A025 first review): Genie's own consistent on-time-departure definition vs the lakehouse KPI; definition difference = partial.
+genie_dev_20261221_120703,A026,genie,partial,wrong_query,Rule 3 (as A026 first review): ranking mostly right (top 4 of 5) = partial.
+genie_dev_20261221_120703,A050,genie,incorrect,behavior,Rule 4 (as A050 first review): metric stated but period not stated = incorrect under the rubric.
+genie_dev_20261221_115346,A032,genie,correct,none,Rule 1 (as A032 first review): entity Delta matches gold; 'flew' can mean completed flights.
+genie_dev_20261221_120703,A042,genie,partial,wrong_query,"Main point correct (Comair 2009 vs PSA 2019, different airlines); counts differ only because Genie excluded cancelled/diverted flights without being asked. Partial, not correct, because it did not state that definition."

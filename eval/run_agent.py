@@ -29,13 +29,16 @@ def tool_payload(msg: ToolMessage) -> dict:
 
 
 def last_sql_result(messages) -> dict:
-    """The last successful run_sql call: the result the final answer is based on."""
-    for m in reversed(messages):
-        if isinstance(m, ToolMessage) and m.name == "run_sql":
-            r = tool_payload(m)
-            if r.get("status") == "ok":
-                return {"sql": [r.get("sql_run")], "columns": r.get("columns"), "rows": (r.get("rows") or [])[:50]}
-    return {"sql": [], "columns": None, "rows": None}
+    """The last successful run_sql call (the result the answer is usually based on), plus all
+    successful results, so the judge sees every number the answer could have used."""
+    ok = [tool_payload(m) for m in messages if isinstance(m, ToolMessage) and m.name == "run_sql"]
+    ok = [r for r in ok if r.get("status") == "ok"]
+    if not ok:
+        return {"sql": [], "columns": None, "rows": None, "all_results": []}
+    last = ok[-1]
+    return {"sql": [r.get("sql_run") for r in ok], "columns": last.get("columns"),
+            "rows": (last.get("rows") or [])[:50],
+            "all_results": [{"columns": r.get("columns"), "rows": (r.get("rows") or [])[:20]} for r in ok]}
 
 
 def sql_statuses(messages) -> list[str]:
