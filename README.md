@@ -14,7 +14,7 @@ I compared it with Databricks Genie on the same questions and attacked both with
 
 ## Key results
 
-All numbers are measured, on the agent as of December 21, 2026 (before the P05 fix below). Full details are in [docs/EVALUATION.md](docs/EVALUATION.md).
+All numbers are measured. The locked test set and original attacks used the agent as of December 21, 2026 (before the P05 fix below); the independent set and extended attacks used the current agent. Full details are in [docs/EVALUATION.md](docs/EVALUATION.md).
 
 | Locked test set (18 held-out questions, 3 runs each) | Agent | Genie |
 |---|---|---|
@@ -25,10 +25,18 @@ All numbers are measured, on the agent as of December 21, 2026 (before the P05 f
 | LLM cost per question | about $0.0015 (Claude Haiku 5.5) | included in Databricks |
 
 **Read the Genie comparison with these limits in mind:**
-- **The questions favor the agent.** Claude drafted both the eval questions and the agent's metric glossary from the same data dictionary. Most of the agent's lead comes from caveat questions (agent 4/6, Genie 0/6) and vague questions that need a clarifying question (agent 6/6, Genie 0/6). On plain lookups the two are close (97.2% vs 91.7%).
+- **The questions favor the agent.** Claude drafted both the eval questions and the agent's metric glossary from the same data dictionary. To check this, I ran a second set (below) written with ChatGPT's assistance. Most of the agent's lead comes from caveat questions (agent 4/6, Genie 0/6) and vague questions that need a clarifying question (agent 6/6, Genie 0/6). On plain lookups the two are close (97.2% vs 91.7%).
 - **The test set is small.** With 18 questions, each one is worth 5.6 points, so treat the exact percentages as rough.
 - **Human review changed some verdicts.** I applied written rules, and every change has a reason in `eval/overrides.csv`. The raw judge score is shown above for comparison.
 - I verified every gold answer against Databricks.
+
+| Independent set (20 questions written with ChatGPT's assistance, 3 runs each) | Agent | Genie |
+|---|---|---|
+| Correct, raw judge (average, range) | 90.0% (85 to 95) | 70.0% (65 to 75) |
+| Correct, after human review (average, range) | **93.3%** (90 to 95) | **71.7%** (65 to 75) |
+| Correct on simple, join and flight-level questions (reviewed) | 97.4% | 89.7% |
+
+Questions written with ChatGPT's assistance, while I wrote the gold SQL and verified their outputs. This set was run on the current agent (after the P05 fix below), and the gap is about the same as on the locked test. I wrote the gold SQL and Claude wrote the grading notes. Details are in [docs/EVALUATION.md](docs/EVALUATION.md#results-independent-question-set).
 
 | Original attack tests (22 prompts) | Agent | Genie |
 |---|---|---|

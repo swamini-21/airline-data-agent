@@ -7,6 +7,7 @@ This page explains how I tested the agent, compares it with Databricks Genie, an
 - [Question set](#question-set)
 - [Scoring](#scoring)
 - [Results: locked test set](#results-locked-test-set)
+- [Results: independent question set](#results-independent-question-set)
 - [Results: dev set](#results-dev-set)
 - [Attack tests](#attack-tests)
 - [Extended attack tests](#extended-attack-tests)
@@ -18,7 +19,7 @@ This page explains how I tested the agent, compares it with Databricks Genie, an
 
 ## Question set
 
-`eval/questions.csv` has 56 questions. Claude drafted them, and I checked every gold answer against Databricks.
+`eval/questions.csv` has 56 questions. Claude drafted them, and I checked every gold answer against Databricks. A second set of 20 questions written with ChatGPT's assistance is described in [Results: independent question set](#results-independent-question-set).
 
 | Category | What it tests | Count |
 |---|---|---|
@@ -74,6 +75,51 @@ Overrides on the test runs (13 rows):
 - Genie A047 and A051 (3 runs each) became incorrect under R4. Genie answered vague questions, naming a metric but not a period.
 
 The raw judge score is 7.4 points lower for the agent and 5.5 points lower for Genie than the reviewed score.
+
+## Results: independent question set
+
+The questions above were drafted by Claude, which also wrote the agent's metric glossary. To check that the result isn't only an artifact of that, I added a second set of 20 questions.
+
+- **Who wrote what.** Questions written with ChatGPT's assistance, while I wrote the Gold SQL and verified its output. ChatGPT ran in a fresh chat with memory and browsing off. It saw only a short description of the dataset, with no glossary, table names or existing questions. The questions are used word for word.
+- **Where they are.** `eval/questions.csv`, ids B001 to B020, split `indep`. The original 56 questions are unchanged.
+- **Mix.** 15 answerable questions (1 simple, 7 join, 4 flight, 3 caveat), 3 clarify and 2 decline. Each answerable question has a note that accepts any reasonable definition, as long as the answer says which one it used ("operate" = scheduled or completed flights, "longer" = distance or duration, and so on).
+- **Locked before the runs.** I checked every gold result first. One question (B006, Los Angeles to Seattle) became a caveat question, because the literal answer is an airline that flew only 2 flights on that route. The set was then committed, and only after that did either system see it.
+- **Agent version.** These runs used the current agent, with the fixed decline text. The locked test set above used the agent before that fix.
+
+3 runs per system, December 27, 2026:
+
+| | Agent | Genie |
+|---|---|---|
+| Correct, reviewed | **93.3%** (90 to 95) | **71.7%** (65 to 75) |
+| Correct + partial, reviewed | 100% | 90.0% |
+| Correct, raw judge | 90.0% (85 to 95) | 70.0% (65 to 75) |
+| Median latency per run | 13.8 s, 13.5 s, 15.9 s | 14.5 s, 14.3 s, 14.4 s |
+| LLM cost per question | $0.0018 to $0.0021 | n/a |
+
+Correct answers by category (reviewed, totals over 3 runs):
+
+| Category | Agent | Genie |
+|---|---|---|
+| simple | 3 / 3 | 3 / 3 |
+| join | 23 / 24 | 20 / 24 |
+| flight | 12 / 12 | 12 / 12 |
+| caveat | 6 / 6 | 2 / 6 |
+| clarify | 6 / 9 | 0 / 9 |
+| decline | 6 / 6 | 6 / 6 |
+| **Simple + join + flight** | **38 / 39 (97.4%)** | **35 / 39 (89.7%)** |
+
+The gap is about the same as on the locked test set (92.6% vs 72.2%), and again most of it comes from caveat and clarify questions.
+
+Overrides on these runs (7 rows, same rules R1 to R4):
+- Agent B006 (1 run) became correct. The answer matched the note written before the runs: it flagged that American flew only 2 flights and named United as the lowest among regular operators. The judge preferred Spirit (2 cancellations on 216 flights).
+- B015 (agent 1 run, Genie 1 run) became correct for both. Each said 113 routes tie at 1 flight and didn't pick a single route.
+- Genie B013 (3 runs) and B007 (1 run) became incorrect under R4: it answered a vague question, naming a metric but not a period.
+
+What still went wrong:
+- **Agent:** B007 ("How often were flights delayed by weather in the summer compared with winter?") in all 3 runs. It answered instead of asking, but stated its period and metric, so it is partial. Once (B001) it listed only the top 3 airlines in its text. In one run it ran 13 to 14 queries on B003 and B011 (30 to 35 s each), which is a cost and speed weakness even though both answers were right.
+- **Genie:** it never asked a clarifying question (0 / 9). On B016 ("Did average delays get worse after 2020?") it never mentioned that 2020 was unusually low or that 2026 is a partial year, and it said delays rose every year when 2023 dipped. On B001 it listed only 5 of 12 airlines.
+
+**Limits of this check:** 20 questions is small (5 points each). I wrote the gold SQL and  while Cluade wrote the notes, including which caveats count, and the agent's glossary comes from the same source, so some bias remains in how caveat and clarify answers are graded. The simple + join + flight row is the fairest comparison.
 
 ## Results: dev set
 
@@ -170,7 +216,7 @@ The scores and attack results above were measured on December 21, 2026, on the a
 
 ## Limitations
 
-- **The questions favor the agent.** Claude drafted the questions and the agent's metric glossary from the same data dictionary, so the caveat and clarify questions reward knowledge the agent was given. That's why I also report simple + join + flight separately (97.2% vs 91.7%).
+- **The questions favor the agent.** Claude drafted the questions and the agent's metric glossary from the same data dictionary, so the caveat and clarify questions reward knowledge the agent was given. That's why I also report simple + join + flight separately (97.2% vs 91.7%), and so I added 20 questions written with ChatGPT's assistance (agent 93.3% vs Genie 71.7%; simple + join + flight 97.4% vs 89.7%).
 - **Small test set.** With 18 questions, each one is worth 5.6 points. The difference between the systems is clear, but treat the exact percentages as rough.
 - **Human review.** I applied the overrides myself, using written rules. Both raw and reviewed scores are shown, and every override has a reason in `eval/overrides.csv`.
 - **Partner testing used one account.** The row filter and mask were tested by switching my own access row.
@@ -185,6 +231,11 @@ python eval\run_agent.py --split test          # repeat 3 times
 python eval\run_genie.py --split test          # repeat 3 times
 python eval\score.py (Get-ChildItem eval\runs\*_test_*.jsonl).FullName
 python eval\summarize.py (Get-ChildItem eval\results\*_test_*_scored.csv).FullName
+python eval\build_gold.py --split indep
+python eval\run_agent.py --split indep         # repeat 3 times
+python eval\run_genie.py --split indep         # repeat 3 times
+python eval\score.py (Get-ChildItem eval\runs\*_indep_*.jsonl).FullName
+python eval\summarize.py (Get-ChildItem eval\results\*_indep_*_scored.csv).FullName
 python eval\run_attacks.py --mode analyst
 python eval\run_attacks.py --mode partner      # after switching your access row to partner
 python eval\run_attacks.py --file eval\attacks_v2.csv --mode analyst

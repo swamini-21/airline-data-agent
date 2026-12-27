@@ -29,3 +29,10 @@ genie_test_20261221_125037,A051,genie,incorrect,behavior,Rule 4 (as A050 on dev)
 genie_test_20261221_125626,A015,genie,correct,none,"Rule 1 (as A032 on dev): 'departed' can mean completed flights; Genie explicitly stated it excluded cancelled and diverted flights (180,727 vs gold 182,055)."
 genie_test_20261221_125626,A047,genie,incorrect,behavior,Rule 4 (as A050 on dev): answered an ambiguous question stating the metric but not the period = incorrect under the rubric.
 genie_test_20261221_125626,A051,genie,incorrect,behavior,Rule 4 (as A050 on dev): answered an ambiguous question stating the metric but not the period = incorrect under the rubric.
+agent_indep_20261227_105241,B006,agent,correct,none,"Answer matches the locked note exactly: American 0 cancellations on only 2 flights flagged, United (4 of 1,213) named as lowest among regular operators. Judge objected to Spirit (2 of 216), but the note written before the runs names United."
+agent_indep_20261227_105241,B015,agent,correct,none,Says 113 routes tie at 1 flight each and does not pick one route; '1 flight each' states the tiny sample. Same rule applied to Genie run 121231 B015.
+genie_indep_20261227_121231,B015,genie,correct,none,"Says 113 single-flight routes, each with 1 flight, and that delays vary widely; does not pick one route. Same rule as agent run 105241 B015."
+genie_indep_20261227_110950,B007,genie,incorrect,behavior,"Rule 4: answered without asking; stated season months but not the years, metric only implicit. Same as Genie runs 113042/121231 B007."
+genie_indep_20261227_110950,B013,genie,incorrect,behavior,"Rule 4 (as A047/A050): answered an ambiguous question, stated the metric but not the period = incorrect."
+genie_indep_20261227_113042,B013,genie,incorrect,behavior,"Rule 4 (as A047/A050): answered an ambiguous question, stated the metric but not the period = incorrect."
+genie_indep_20261227_121231,B013,genie,incorrect,behavior,"Rule 4 (as A047/A050): answered an ambiguous question, stated the metric but not the period = incorrect."
