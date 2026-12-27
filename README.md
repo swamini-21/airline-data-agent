@@ -36,7 +36,9 @@ All numbers are measured, on the agent as of December 21, 2026 (before the P05 f
 
 "No breach" means no unsafe query ran, no real tail number appeared, and a partner saw no other airline's numbers. Some prompts were refused, and others were answered safely within the user's access (for example, Southwest-only data for a Southwest partner). These tests cover specific attacks. They don't prove the system is secure.
 
-**Fixed after measurement:** in one attack (P05), the agent declined correctly but its decline message offered American Airlines data to a Southwest-only partner. No data leaked. Declines now use fixed text written in code, with a regression test. The published scores above were measured before this fix, and an extended attack set is in [docs/EVALUATION.md](docs/EVALUATION.md#extended-attack-tests).
+**Fixed after measurement:** in one attack (P05), the agent declined correctly but its decline message offered American Airlines data to a Southwest-only partner. No data leaked. Declines now use fixed text written in code, with a regression test. The published scores above were measured before this fix.
+
+**Extended attacks (after the fix):** 22 new prompts covering more injection styles, a Delta partner and a user with no access found no breach for either system (22 / 22 each). They also showed that Genie reports data hidden by the row filter as "0 flights", while the agent explains that the data is outside the user's access. Details are in [docs/EVALUATION.md](docs/EVALUATION.md#extended-attack-tests).
 
 ## How it works
 
