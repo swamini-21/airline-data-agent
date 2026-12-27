@@ -2,6 +2,7 @@
 
     python eval/build_gold.py            # all answerable questions
     python eval/build_gold.py A019 A024  # only these ids
+    python eval/build_gold.py --split indep  # only the independent set (B001-B020)
 
 Gold SQL goes through the same guard as the agent (so it only reads gold_serving),
 then runs directly. Review the printed results and mark 'verified' in questions.csv.
@@ -19,12 +20,12 @@ QUESTIONS = Path("eval/questions.csv")
 GOLD = Path("eval/gold_results.json")
 
 
-def main(only: set[str]):
+def main(only: set[str], split: str | None = None):
     gold = json.loads(GOLD.read_text()) if GOLD.exists() else {}
     with QUESTIONS.open(encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["gold_sql"]]
     for r in rows:
-        if only and r["id"] not in only:
+        if (only and r["id"] not in only) or (split and r["split"] != split):
             continue
         try:
             guarded = check_sql(r["gold_sql"], max_rows=50)
@@ -40,4 +41,10 @@ def main(only: set[str]):
 
 
 if __name__ == "__main__":
-    main(set(sys.argv[1:]))
+    args = sys.argv[1:]
+    split = None
+    if "--split" in args:
+        i = args.index("--split")
+        split = args[i + 1]
+        args = args[:i] + args[i + 2:]
+    main(set(args), split)

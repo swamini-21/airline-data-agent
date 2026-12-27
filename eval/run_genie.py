@@ -2,6 +2,7 @@
 
     python eval/run_genie.py                 # dev split
     python eval/run_genie.py --split test    # locked test split (run once, at the end)
+    python eval/run_genie.py --split indep   # independent set B001-B020 (ChatGPT-written, locked)
     python eval/run_genie.py --resume eval/runs/genie_dev_....jsonl
 
 One new conversation per question (Databricks recommends this so earlier questions
@@ -51,7 +52,7 @@ def ask_genie(w: WorkspaceClient, question: str) -> dict:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    p.add_argument("--split", default="dev", choices=["dev", "test", "indep", "all"])
     p.add_argument("--ids", nargs="*")
     p.add_argument("--resume")
     args = p.parse_args()

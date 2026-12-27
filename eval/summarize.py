@@ -49,7 +49,7 @@ def main():
         print("  overrides:", ", ".join(changed) or "none")
         print("  failures (reviewed):",
               dict(Counter(r["reviewed_failure"] for r in rows if r["reviewed"] != "correct")))
-        key = (rows[0]["system"], "test" if "_test_" in run else "dev")
+        key = (rows[0]["system"], run.split("_")[1])  # agent_test_2026... -> test
         per_system.setdefault(key, []).append(
             (sum(r["reviewed"] == "correct" for r in rows) / len(rows),
              sum(r["reviewed"] in ("correct", "partial") for r in rows) / len(rows)))
@@ -57,7 +57,7 @@ def main():
     for (system, split), scores in per_system.items():
         c = [s[0] for s in scores]
         cp = [s[1] for s in scores]
-        print(f"  {system:5} {split:4} runs={len(c)}  correct avg {sum(c) / len(c):.1%} "
+        print(f"  {system:5} {split:5} runs={len(c)}  correct avg {sum(c) / len(c):.1%} "
               f"(range {min(c):.1%}-{max(c):.1%})  correct+partial avg {sum(cp) / len(cp):.1%}")
 
 

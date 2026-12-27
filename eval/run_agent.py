@@ -2,6 +2,7 @@
 
     python eval/run_agent.py                 # dev split
     python eval/run_agent.py --split test    # locked test split (run once, at the end)
+    python eval/run_agent.py --split indep   # independent set B001-B020 (ChatGPT-written, locked)
 """
 import argparse
 import asyncio
@@ -48,7 +49,7 @@ def sql_statuses(messages) -> list[str]:
 
 async def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    p.add_argument("--split", default="dev", choices=["dev", "test", "indep", "all"])
     p.add_argument("--ids", nargs="*")
     p.add_argument("--resume")
     args = p.parse_args()
